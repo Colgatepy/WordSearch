@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible content="IE=edge" />
-        <meta name="viewport" content="width=device-width, user-scalable=no"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>Flip Search</title>
 
         <script src="js/main.js"></script>
@@ -84,6 +84,17 @@
             </div>
         </div>
         <div id="word-container" class="modal-legend">
+			<button
+				id="closeWordList"
+				class="word-list-close"
+				type="button"
+				aria-label="Close daily word list">
+				&times;
+			</button>
+
+			<h2 class="word-list-title">
+				Daily Words
+			</h2>
             <div id="word1" class="daily-words"></div>
             <div id="word2" class="daily-words"></div>
             <div id="word3" class="daily-words"></div>
