@@ -1,140 +1,110 @@
-@media only screen and (max-width: 600px) {
-    header {
-        width: 280px;
-    }
-    
-    #container { /* board, keyboard and word entry*/
-        height: 100%;
-        width: 100%;
-    }
-    
-    #board-container {
-        padding: 5px;
-    }
-    
-    #board {
-        grid-gap: 2.5px;
-        padding: 5px;
-    }
-    
-    .square {
-        min-width: 30px;
-        min-height: 30px;
-        font-size: 2.5rem;
-    }
-    
-    .text-entry {
-        width: 30px;
-        height: 40px;
-        font-size: 25px;
-    }
-    
-    #keyboard-container {
-        height: 200px;
-        width: 280px;
-    }
-
-    .keyboard-row button {
-        font-size: 1rem;
-    }
-
-    .modal-legend {
-        width: 300px;
-    }
-        
-    .modal { /* modal class for modal boxes */
-        width: 300px;
-    }
-
-    #word-container { /* container for daily word list (hideable) */
-        width: 300px;
-        height: 100%; 
-        align-items: center;
-        padding-left: 75px;
-    }
-}
-
-* { 
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-html, body {
-    height: 100%;
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
     font-family: Arial, Helvetica, sans-serif;
     background-color: black;
+    overflow-x: hidden;
 }
 
-header { /* contains buttons & title */
+header {
     display: flex;
     width: 100%;
-    border-bottom: 1px solid rgb(58,58,60);
+    min-height: 60px;
+    border-bottom: 1px solid rgb(58, 58, 60);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: nowrap;
-    padding-left: 5px;
-    padding-right: 5px;
+    padding: 5px 10px;
+    gap: 5px;
+    position: relative;
+    z-index: 10;
 }
 
-#btnContainer { /* in header to group two right side buttons */
+#btnContainer {
     display: flex;
+    align-items: center;
 }
 
 .header-buttons {
     display: flex;
     padding: 5px;
+    cursor: pointer;
 }
 
 .title {
     color: gainsboro;
-    font-size: 2.5rem;
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
     font-weight: bold;
-    margin: 0.4rem 0 0.4rem 0;
+    margin: 0.4rem 0;
     text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
     caret-color: transparent;
 }
 
 #body-container {
     display: flex;
     flex-direction: row;
-    justify-content: flex-end;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    min-height: calc(100dvh - 60px);
+    gap: 20px;
 }
 
-#container { /* board, keyboard and word entry*/
+#container {
     display: flex;
     background-color: black;
-    height: 100%;
     width: 100%;
+    max-width: 700px;
     align-items: center;
     flex-direction: column;
-    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+    min-width: 0;
 }
 
 #board-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px;
+    width: 100%;
+    padding: 5px;
     overflow: hidden;
 }
 
 #board {
     display: grid;
-    grid-template-columns: repeat(8,1fr);
-    grid-gap: 5px;
-    padding: 10px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    width: min(100%, 550px, 55dvh);
+    aspect-ratio: 1 / 1;
+    gap: clamp(2px, 0.5vw, 5px);
+    padding: 5px;
     box-sizing: border-box;
 }
 
 .square {
-    border: 2px solid rgb(58,58,60);
-    min-width: 60px;
-    min-height: 60px;
-    font-size: 3.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 2px solid rgb(58, 58, 60);
+    font-size: clamp(0.8rem, 3vw, 2.5rem);
     font-weight: bold;
-    color:rgb(215, 218, 220);
+    color: rgb(215, 218, 220);
     text-transform: uppercase;
     text-align: center;
     cursor: pointer;
@@ -142,28 +112,33 @@ header { /* contains buttons & title */
 }
 
 #text-container {
-    display: flex; 
-    grid-gap: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2px, 0.5vw, 5px);
+    width: 100%;
+    max-width: 550px;
     padding-bottom: 20px;
-    box-sizing: border-box;
     overflow: hidden;
 }
 
 .text-entry {
-    border-bottom: 2px solid rgb(58,58,60);
-    width: 60px;
-    height: 80px;
-    font-size: 50px;
+    border-bottom: 2px solid rgb(58, 58, 60);
+    width: clamp(25px, 8vw, 60px);
+    height: clamp(35px, 10vw, 80px);
+    font-size: clamp(1rem, 5vw, 3rem);
     font-weight: bold;
-    color:rgb(215, 218, 220);
+    color: rgb(215, 218, 220);
     text-transform: uppercase;
     text-align: center;
     caret-color: transparent;
 }
 
 #keyboard-container {
-    height: 200px;
-    width: 600px;
+    width: 100%;
+    max-width: 600px;
+    min-height: 200px;
+    padding: 5px;
 }
 
 .keyboard-row {
@@ -171,6 +146,7 @@ header { /* contains buttons & title */
     justify-content: center;
     width: 100%;
     margin: 0 auto 8px;
+    gap: 4px;
     touch-action: manipulation;
 }
 
@@ -178,14 +154,15 @@ header { /* contains buttons & title */
     font-family: inherit;
     font-weight: bold;
     border: 0;
-    padding: 10px;
-    height: 58px; 
+    padding: 5px;
+    height: clamp(40px, 7vh, 58px);
+    min-width: 0;
+    font-size: clamp(0.7rem, 2vw, 1rem);
     cursor: pointer;
     background-color: rgb(129, 131, 132);
     color: rgb(215, 218, 220);
-    flex-grow: 1;
+    flex: 1 1 0;
     text-transform: uppercase;
-    margin-right: 6px;
     border-radius: 4px;
     user-select: none;
 }
@@ -198,63 +175,125 @@ header { /* contains buttons & title */
     flex-grow: 0.5;
 }
 
-.modal-legend {
+#word-container {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(90vw, 320px);
+    height: auto;
+    max-width: 320px;
+    max-height: 85dvh;
+    padding: 45px 20px 25px;
+    gap: 10px;
+    background-color: rgba(25, 25, 27, 0.94);
+    border: 1px solid rgb(80, 80, 85);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    z-index: 2500;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.word-list-close {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 8%;
-    left: 80%;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: gainsboro;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.word-list-close:hover,
+.word-list-close:focus-visible {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.word-list-title {
+    color: gainsboro;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.daily-words {
+    display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(0,0,0);
-    background-color: rgba(0,0,0,0.4);
-    z-index: 2000;
-}
-
-#word-container { /* container for daily word list (hideable) */
-    width: 23%;
-    height: 300px; 
-    align-items: flex-end;
-    padding-top: 60px;
-}
-
-.daily-words { /* words in word-container */
-    width: 150px;
-    height: 40px; 
-    border: 2px solid rgb(58,58,60);
+    width: 100%;
+    max-width: 220px;
+    min-height: 42px;
+    border: 2px solid rgb(58, 58, 60);
+    border-radius: 5px;
     font-family: inherit;
     font-weight: bold;
-    font-size: 30px;
+    font-size: clamp(1rem, 2vw, 1.4rem);
     color: gainsboro;
-    align-items: center;
-    justify-items: center;
     text-align: center;
     padding: 5px;
     caret-color: transparent;
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.35);
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        opacity 0.3s ease;
 }
 
-.modal { /* modal class for modal boxes */
+.daily-words.completed {
+    color: #6aaa64;
+    text-decoration: line-through;
+    text-decoration-color: #6aaa64;
+    text-decoration-thickness: 2px;
+    background-color: rgba(21, 35, 24, 0.8);
+    border-color: #3a6040;
+    opacity: 0.85;
+}
+
+.modal {
     display: none;
-    position: absolute;
+    position: fixed;
+    inset: 0;
     width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
+    height: 100dvh;
     justify-content: center;
     align-items: center;
-    background-color: rgb(0,0,0);
-    background-color: rgba(0,0,0,0.4);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    overflow-y: auto;
     z-index: 3000;
 }
 
 .modal-content {
     background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    margin: auto;
+    padding: clamp(15px, 3vw, 25px);
     border: 1px solid #888;
-    width: 50%;
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        0 6px 20px rgba(0, 0, 0, 0.19);
 }
 
 .close {
@@ -262,11 +301,240 @@ header { /* contains buttons & title */
     float: right;
     font-size: 28px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .close:hover,
 .close:focus {
     color: black;
     text-decoration: none;
-    cursor: pointer;
+}
+
+@media screen and (max-width: 1024px) {
+
+    #body-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #board {
+        width: min(100%, 500px, 55dvh);
+    }
+
+    #container {
+        max-width: 650px;
+    }
+
+    #word-container {
+        width: min(90vw, 320px);
+        max-width: 320px;
+        padding: 45px 20px 25px;
+        gap: 10px;
+    }
+
+    .daily-words {
+        width: 100%;
+        max-width: 220px;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    header {
+        min-height: 50px;
+        padding: 5px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .title {
+        font-size: clamp(1rem, 5vw, 1.5rem);
+    }
+
+    .header-buttons {
+        padding: 3px;
+    }
+
+    #body-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        overflow: visible;
+    }
+
+    #container {
+        width: 100%;
+        padding: 5px;
+        gap: 5px;
+    }
+
+    #board-container {
+        padding: 5px;
+    }
+
+    #board {
+        width: min(100%, 400px, 48dvh);
+        gap: 2px;
+        padding: 3px;
+    }
+
+    .square {
+        border-width: 1px;
+        font-size: clamp(0.7rem, 3.5vw, 1.5rem);
+    }
+
+    #text-container {
+        gap: 3px;
+        padding-bottom: 10px;
+    }
+
+    .text-entry {
+        width: clamp(25px, 8vw, 45px);
+        height: clamp(35px, 10vw, 55px);
+        font-size: clamp(1rem, 5vw, 1.8rem);
+    }
+
+    #keyboard-container {
+        width: 100%;
+        min-height: 160px;
+
+        padding: 3px;
+    }
+
+    .keyboard-row {
+        gap: 3px;
+        margin-bottom: 5px;
+    }
+
+    .keyboard-row button {
+        height: 45px;
+        padding: 2px;
+        font-size: clamp(0.6rem, 2.5vw, 0.9rem);
+        border-radius: 3px;
+    }
+
+    #word-container {
+        width: min(92vw, 320px);
+        max-width: 320px;
+        max-height: 80dvh;
+        padding: 40px 15px 20px;
+        gap: 8px;
+    }
+
+    .daily-words {
+        width: 100%;
+        max-width: 240px;
+        min-height: 38px;
+        font-size: 1rem;
+    }
+
+    .word-list-title {
+        font-size: 1.1rem;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 95%;
+        padding: 15px;
+    }
+
+}
+
+@media screen and (max-width: 400px) {
+
+    .title {
+        font-size: 1rem;
+    }
+
+    #board {
+        width: min(100%, 350px, 45dvh);
+    }
+
+    .square {
+        font-size: clamp(0.65rem, 3vw, 1.1rem);
+    }
+
+    .keyboard-row button {
+        font-size: 0.65rem;
+        padding: 1px;
+    }
+
+    #word-container {
+        width: 92vw;
+
+        padding: 40px 12px 18px;
+
+        gap: 7px;
+    }
+
+    .daily-words {
+        min-height: 36px;
+        font-size: 0.95rem;
+    }
+
+}
+
+@media screen and (max-height: 500px)
+       and (orientation: landscape) {
+
+    #container {
+        gap: 3px;
+    }
+
+    #board-container {
+        padding: 3px;
+    }
+
+    #board {
+        width: min(100%, 300px, 45dvh);
+    }
+
+    #keyboard-container {
+        min-height: 120px;
+    }
+
+    .keyboard-row button {
+        height: 35px;
+    }
+
+    #word-container {
+        width: min(90vw, 320px);
+        max-height: 90dvh;
+        padding: 35px 15px 15px;
+        gap: 5px;
+    }
+
+    .daily-words {
+        min-height: 30px;
+        font-size: 0.9rem;
+    }
+
+}
+
+@media (hover: none) and (pointer: coarse) {
+
+    .keyboard-row button {
+        touch-action: manipulation;
+    }
+
+    .square {
+        touch-action: manipulation;
+    }
+
+    .header-buttons {
+        touch-action: manipulation;
+    }
+
+    .word-list-close {
+        touch-action: manipulation;
+    }
+
+}
+
+button:focus-visible,
+.square:focus-visible,
+.word-list-close:focus-visible {
+    outline: 2px solid gainsboro;
+    outline-offset: 2px;
 }
