@@ -32,13 +32,25 @@ document.addEventListener("DOMContentLoaded", () => {
     btnHelp.onclick = function() {
         modalHelp.style.display = "block";
     }
-    btnLegend.onclick = function() {
-        if (modalLegend.style.display == "none") {
-            modalLegend.style.display = "block"
-        } else {
-            modalLegend.style.display = "none";
-        }
-    }
+
+	const closeWordList = document.getElementById("closeWordList");
+
+	btnLegend.onclick = function() {
+		const isHidden =
+			window.getComputedStyle(modalLegend).display === "none";
+
+		modalLegend.style.display = isHidden ? "flex" : "none";
+	};
+
+	closeWordList.onclick = function() {
+		modalLegend.style.display = "none";
+	};
+
+	document.addEventListener("keydown", function(event) {
+		if (event.key === "Escape") {
+			modalLegend.style.display = "none";
+		}
+	});
 
     stateDate = new Date().toLocaleString().split(',')[0]
 
@@ -86,15 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (boardState[i] < 0) selSquare.textContent = backBoard[i];
             if (boardState[i] > 0) selSquare.textContent = mainBoard[i];
         }
-        if (dailyStats.words.length > 0) {
-            dailyStats.words.forEach((element) => { // strikethrough on previously found words
-                for (j = 1; j <= 5; j++) {
-                    if (document.getElementById("word" + j).textContent === element) {
-                        document.getElementById("word" + j).style.textDecoration = "line-through";
-                    }
-                }
-            })
-        }
+		if (dailyStats.words.length > 0) {
+			dailyStats.words.forEach((element) => {
+				markWordCompleted(element);
+			});
+		}
         if (dailyStats.green.length > 0) {
             dailyStats.green.forEach((element) => { // color squares of found words green
                 square = document.getElementById(element);
@@ -235,11 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 for (t = 1; t <= 8; t++) {
                     document.getElementById('text' + t).textContent = ''
                 }
-                for (j = 1; j <= 5; j++) {
-                    if (document.getElementById("word" + j).textContent === guessArr.join('')) {
-                        document.getElementById("word" + j).style.textDecoration = "line-through";
-                    }
-                }
+				markWordCompleted(guessArr.join(''));
                 currentLetter = 1
                 guessArr = []
                 foundWords += 1
@@ -271,6 +275,19 @@ document.addEventListener("DOMContentLoaded", () => {
             currentSpace.textContent = letter;
         }
     }
+
+	function markWordCompleted(foundWord) {
+		for (let j = 1; j <= 5; j++) {
+			const wordElement = document.getElementById("word" + j);
+			if (
+				wordElement &&
+				wordElement.textContent.trim().toLowerCase() ===
+				foundWord.trim().toLowerCase()
+			) {
+				wordElement.classList.add("completed");
+			}
+		}
+	}
 
     function fillWordList(words) {
         for (i = 0; i < 5; i++) {
