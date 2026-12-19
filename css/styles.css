@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -18,37 +19,167 @@ body {
 }
 
 header {
-    display: flex;
-    width: 100%;
-    min-height: 60px;
-    border-bottom: 1px solid rgb(58, 58, 60);
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    gap: 5px;
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 65px;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgb(58, 58, 60);
+    background-color: black;
     z-index: 10;
 }
 
 #btnContainer {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 20;
 }
 
 .header-buttons {
     display: flex;
-    padding: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: transparent;
+    color: rgb(215, 218, 220);
     cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.header-buttons svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.header-buttons:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-color: rgb(58, 58, 60);
+}
+
+.header-buttons:active {
+    background-color: rgba(83, 141, 78, 0.25);
+}
+
+.header-buttons:focus-visible {
+    outline: 2px solid #6aaa64;
+    outline-offset: 2px;
 }
 
 .title {
-    color: gainsboro;
-    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    gap: clamp(5px, 1.5vw, 16px);
+    margin: 5px auto;
+    font-family: inherit;
     font-weight: bold;
-    margin: 0.4rem 0;
-    text-align: center;
     caret-color: transparent;
+}
+
+.title-word {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 0.4vw, 5px);
+    flex-shrink: 0;
+}
+
+.title-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(20px, 3.5vw, 42px);
+    height: clamp(20px, 3.5vw, 42px);
+    flex-shrink: 0;
+    border: 2px solid rgb(58, 58, 60);
+    border-radius: 2px;
+    padding: 0;
+    font-family: inherit;
+    font-size: clamp(0.8rem, 2vw, 1.6rem);
+    font-weight: bold;
+    color: rgb(215, 218, 220);
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    caret-color: transparent;
+}
+
+.flip-tile {
+    background-color: transparent;
+    cursor: pointer;
+    perspective: 600px;
+    border: none;
+}
+
+.title-tile-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.title-tile-front,
+.title-tile-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgb(58, 58, 60);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background-color: rgb(58, 58, 60);
+    color: rgb(215, 218, 220);
+}
+
+.title-tile-back {
+    transform: rotateY(180deg);
+    background-color: rgb(58, 58, 60);
+    border-color: rgb(58, 58, 60);
+    color: rgb(215, 218, 220);
+}
+
+.flip-tile.is-flipped .title-tile-inner {
+    transform: rotateY(180deg);
+}
+
+.search-tile {
+    background-color: rgb(83, 141, 78);
+    border-color: rgb(83, 141, 78);
+    color: white;
+    cursor: default;
+}
+
+@media (hover: hover) {
+
+    .flip-tile:hover .title-tile-front {
+        background-color: rgb(75, 75, 78);
+    }
 }
 
 #body-container {
@@ -57,20 +188,20 @@ header {
     justify-content: center;
     align-items: flex-start;
     width: 100%;
-    min-height: calc(100dvh - 60px);
+    min-height: 0;
     gap: 20px;
 }
 
 #container {
     display: flex;
-    background-color: black;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     max-width: 700px;
-    align-items: center;
-    flex-direction: column;
+    min-width: 0;
     padding: 10px;
     gap: 10px;
-    min-width: 0;
+    background-color: black;
 }
 
 #board-container {
@@ -90,42 +221,80 @@ header {
     aspect-ratio: 1 / 1;
     gap: clamp(2px, 0.5vw, 5px);
     padding: 5px;
-    box-sizing: border-box;
 }
 
 .square {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    perspective: 600px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    caret-color: transparent;
+}
+
+.square-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.square-front,
+.square-back {
+    position: absolute;
+    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     height: 100%;
-    min-width: 0;
-    min-height: 0;
     border: 2px solid rgb(58, 58, 60);
+    background-color: black;
+    color: rgb(215, 218, 220);
     font-size: clamp(0.8rem, 3vw, 2.5rem);
     font-weight: bold;
-    color: rgb(215, 218, 220);
     text-transform: uppercase;
     text-align: center;
-    cursor: pointer;
-    caret-color: transparent;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.square-back {
+    transform: rotateY(180deg);
+}
+
+.square.is-flipped .square-inner {
+    transform: rotateY(180deg);
+}
+
+.square.is-found .square-front,
+.square.is-found .square-back {
+    background-color: rgb(83, 141, 78);
+    border-color: rgb(83, 141, 78);
+    color: white;
 }
 
 #text-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(2px, 0.5vw, 5px);
     width: 100%;
     max-width: 550px;
+    gap: clamp(2px, 0.5vw, 5px);
     padding-bottom: 20px;
     overflow: hidden;
 }
 
 .text-entry {
-    border-bottom: 2px solid rgb(58, 58, 60);
     width: clamp(25px, 8vw, 60px);
     height: clamp(35px, 10vw, 80px);
+    border-bottom: 2px solid rgb(58, 58, 60);
     font-size: clamp(1rem, 5vw, 3rem);
     font-weight: bold;
     color: rgb(215, 218, 220);
@@ -151,20 +320,21 @@ header {
 }
 
 .keyboard-row button {
-    font-family: inherit;
-    font-weight: bold;
-    border: 0;
-    padding: 5px;
-    height: clamp(40px, 7vh, 58px);
+    flex: 1 1 0;
     min-width: 0;
+    height: clamp(40px, 7vh, 58px);
+    padding: 5px;
+    border: 0;
+    border-radius: 4px;
+    font-family: inherit;
     font-size: clamp(0.7rem, 2vw, 1rem);
-    cursor: pointer;
+    font-weight: bold;
     background-color: rgb(129, 131, 132);
     color: rgb(215, 218, 220);
-    flex: 1 1 0;
     text-transform: uppercase;
-    border-radius: 4px;
+    cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
 }
 
 .keyboard-row button.wide-button {
@@ -180,15 +350,12 @@ header {
     position: fixed;
     top: 50%;
     left: 50%;
-    right: auto;
-    bottom: auto;
     transform: translate(-50%, -50%);
     flex-direction: column;
     align-items: center;
     justify-content: center;
     width: min(90vw, 320px);
     height: auto;
-    max-width: 320px;
     max-height: 85dvh;
     padding: 45px 20px 25px;
     gap: 10px;
@@ -241,16 +408,16 @@ header {
     width: 100%;
     max-width: 220px;
     min-height: 42px;
+    padding: 5px;
     border: 2px solid rgb(58, 58, 60);
     border-radius: 5px;
     font-family: inherit;
-    font-weight: bold;
     font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: bold;
     color: gainsboro;
-    text-align: center;
-    padding: 5px;
-    caret-color: transparent;
     background-color: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    caret-color: transparent;
     transition:
         color 0.3s ease,
         background-color 0.3s ease,
@@ -276,38 +443,113 @@ header {
     height: 100dvh;
     justify-content: center;
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.7);
     padding: 15px;
+    background-color: rgba(0, 0, 0, 0.55);
     overflow-y: auto;
     z-index: 3000;
 }
 
 .modal-content {
-    background-color: #fefefe;
-    width: 100%;
-    max-width: 500px;
-    max-height: 90dvh;
-    overflow-y: auto;
+    position: relative;
+    width: min(90vw, 450px);
+    max-height: 85dvh;
     margin: auto;
-    padding: clamp(15px, 3vw, 25px);
-    border: 1px solid #888;
-    box-shadow:
-        0 4px 8px rgba(0, 0, 0, 0.2),
-        0 6px 20px rgba(0, 0, 0, 0.19);
+    padding: 45px 25px 25px;
+    background-color: rgba(25, 25, 27, 0.94);
+    color: gainsboro;
+    border: 1px solid rgb(80, 80, 85);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    overflow-y: auto;
 }
 
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
+.modal-content h1,
+.modal-content h2,
+.modal-content h3 {
+    color: gainsboro;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.modal-content h1 {
+    font-size: 1.6rem;
+}
+
+.modal-content h2 {
+    font-size: 1.3rem;
+}
+
+.modal-content h3 {
+    font-size: 1.1rem;
+}
+
+.modal-content p {
+    color: rgb(215, 218, 220);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.modal-content ul,
+.modal-content ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.modal-content li {
+    color: rgb(215, 218, 220);
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.modal-content a {
+    color: #8ab4f8;
+    text-decoration: underline;
+}
+
+.modal-content a:hover {
+    color: #b3d0ff;
+}
+
+.modal-content button:not(.close) {
+    padding: 10px 15px;
+    border: 1px solid rgb(80, 80, 85);
+    border-radius: 6px;
+    background-color: rgb(58, 58, 60);
+    color: gainsboro;
+    font-family: inherit;
+    font-size: 1rem;
     cursor: pointer;
 }
 
+.modal-content button:not(.close):hover {
+    background-color: rgb(75, 75, 78);
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: gainsboro;
+    font-size: 28px;
+    font-weight: bold;
+    float: none;
+    cursor: pointer;
+    z-index: 1;
+}
+
 .close:hover,
-.close:focus {
-    color: black;
-    text-decoration: none;
+.close:focus-visible {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 @media screen and (max-width: 1024px) {
@@ -325,16 +567,41 @@ header {
         max-width: 650px;
     }
 
-    #word-container {
-        width: min(90vw, 320px);
-        max-width: 320px;
-        padding: 45px 20px 25px;
-        gap: 10px;
+}
+
+@media screen and (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 90px;
+        padding: 8px 5px;
+        gap: 8px;
     }
 
-    .daily-words {
-        width: 100%;
-        max-width: 220px;
+    .title {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    #btnContainer {
+        position: static;
+        transform: none;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .header-buttons {
+        width: 34px;
+        height: 34px;
+        padding: 5px;
+    }
+
+    .header-buttons svg {
+        width: 21px;
+        height: 21px;
     }
 
 }
@@ -342,25 +609,34 @@ header {
 @media screen and (max-width: 600px) {
 
     header {
-        min-height: 50px;
-        padding: 5px;
-        position: relative;
-        z-index: 10;
+        padding: 8px 5px;
+        gap: 6px;
     }
 
     .title {
-        font-size: clamp(1rem, 5vw, 1.5rem);
+        gap: 5px;
+        margin: 0;
     }
 
-    .header-buttons {
-        padding: 3px;
+    .title-word {
+        gap: 2px;
+    }
+
+    .title-tile {
+        width: clamp(17px, 4.5vw, 25px);
+        height: clamp(17px, 4.5vw, 25px);
+        font-size: clamp(0.65rem, 3vw, 1rem);
+    }
+
+    .title-tile-front,
+    .title-tile-back {
+        border-width: 1px;
     }
 
     #body-container {
         flex-direction: column;
         align-items: center;
         gap: 5px;
-        overflow: visible;
     }
 
     #container {
@@ -379,7 +655,8 @@ header {
         padding: 3px;
     }
 
-    .square {
+    .square-front,
+    .square-back {
         border-width: 1px;
         font-size: clamp(0.7rem, 3.5vw, 1.5rem);
     }
@@ -392,13 +669,13 @@ header {
     .text-entry {
         width: clamp(25px, 8vw, 45px);
         height: clamp(35px, 10vw, 55px);
+
         font-size: clamp(1rem, 5vw, 1.8rem);
     }
 
     #keyboard-container {
         width: 100%;
         min-height: 160px;
-
         padding: 3px;
     }
 
@@ -410,20 +687,21 @@ header {
     .keyboard-row button {
         height: 45px;
         padding: 2px;
+
         font-size: clamp(0.6rem, 2.5vw, 0.9rem);
+
         border-radius: 3px;
     }
 
     #word-container {
         width: min(92vw, 320px);
-        max-width: 320px;
         max-height: 80dvh;
+
         padding: 40px 15px 20px;
         gap: 8px;
     }
 
     .daily-words {
-        width: 100%;
         max-width: 240px;
         min-height: 38px;
         font-size: 1rem;
@@ -433,10 +711,28 @@ header {
         font-size: 1.1rem;
     }
 
+    .modal {
+        padding: 10px;
+    }
+
     .modal-content {
-        width: 100%;
-        max-width: 95%;
-        padding: 15px;
+        width: min(92vw, 450px);
+        max-height: 85dvh;
+
+        padding: 40px 18px 20px;
+    }
+
+    .modal-content h1 {
+        font-size: 1.4rem;
+    }
+
+    .modal-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal-content p,
+    .modal-content li {
+        font-size: 0.95rem;
     }
 
 }
@@ -444,14 +740,22 @@ header {
 @media screen and (max-width: 400px) {
 
     .title {
-        font-size: 1rem;
+        gap: 4px;
+    }
+
+    .title-tile {
+        width: clamp(15px, 4vw, 20px);
+        height: clamp(15px, 4vw, 20px);
+
+        font-size: 0.65rem;
     }
 
     #board {
         width: min(100%, 350px, 45dvh);
     }
 
-    .square {
+    .square-front,
+    .square-back {
         font-size: clamp(0.65rem, 3vw, 1.1rem);
     }
 
@@ -462,9 +766,7 @@ header {
 
     #word-container {
         width: 92vw;
-
         padding: 40px 12px 18px;
-
         gap: 7px;
     }
 
@@ -503,19 +805,14 @@ header {
 
     #board {
         width: min(100%, 440px);
-
-        min-width: 280px;
-
         aspect-ratio: 1 / 1;
 
         gap: 3px;
         padding: 3px;
     }
 
-    .square {
-        min-width: 0;
-        min-height: 0;
-
+    .square-front,
+    .square-back {
         font-size: clamp(1rem, 2.5vw, 1.8rem);
     }
 
@@ -533,23 +830,37 @@ header {
     .keyboard-row button {
         height: 40px;
     }
+
+    #word-container {
+        max-height: 90dvh;
+
+        padding: 35px 15px 15px;
+        gap: 5px;
+    }
+
+    .daily-words {
+        min-height: 30px;
+        font-size: 0.9rem;
+    }
+
+    .modal-content {
+        max-height: 90dvh;
+        padding: 35px 20px 15px;
+    }
+
+    .modal-content p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
 }
 
 @media (hover: none) and (pointer: coarse) {
 
-    .keyboard-row button {
-        touch-action: manipulation;
-    }
-
-    .square {
-        touch-action: manipulation;
-    }
-
-    .header-buttons {
-        touch-action: manipulation;
-    }
-
-    .word-list-close {
+    .square,
+    .header-buttons,
+    .word-list-close,
+    .flip-tile {
         touch-action: manipulation;
     }
 
@@ -557,7 +868,19 @@ header {
 
 button:focus-visible,
 .square:focus-visible,
-.word-list-close:focus-visible {
+.word-list-close:focus-visible,
+.flip-tile:focus-visible {
     outline: 2px solid gainsboro;
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .title-tile-inner,
+    .square-inner,
+    .daily-words,
+    .header-buttons {
+        transition: none;
+    }
+
 }
