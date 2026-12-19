@@ -17,12 +17,127 @@
         />
     </head>
     <header>
-        <button id="btnHelp" class="header-buttons">Help</button>
-        <h1 class="title">Flip Search</h1>
-        <div id="btnContainer">
-            <button id="btnLegend" class="header-buttons">Word List</button>
-            <button id="btnStat" class="header-buttons">Stats</button>
-        </div>
+                <div class="title" id="gameTitle">
+			<div class="title-word title-flip">
+				<button class="title-tile flip-tile" type="button">
+					<span class="title-tile-inner">
+						<span class="title-tile-front">F</span>
+						<span class="title-tile-back">W</span>
+					</span>
+				</button>
+				<button class="title-tile flip-tile" type="button">
+					<span class="title-tile-inner">
+						<span class="title-tile-front">L</span>
+						<span class="title-tile-back">O</span>
+					</span>
+				</button>
+				<button class="title-tile flip-tile" type="button">
+					<span class="title-tile-inner">
+						<span class="title-tile-front">I</span>
+						<span class="title-tile-back">R</span>
+					</span>
+				</button>
+				<button class="title-tile flip-tile" type="button">
+					<span class="title-tile-inner">
+						<span class="title-tile-front">P</span>
+						<span class="title-tile-back">D</span>
+					</span>
+				</button>
+			</div>
+			<div class="title-word title-search">
+				<span class="title-tile search-tile">S</span>
+				<span class="title-tile search-tile">E</span>
+				<span class="title-tile search-tile">A</span>
+				<span class="title-tile search-tile">R</span>
+				<span class="title-tile search-tile">C</span>
+				<span class="title-tile search-tile">H</span>
+			</div>
+		</div>
+		<div id="btnContainer">
+
+			<button
+				id="btnLegend"
+				class="header-buttons"
+				type="button"
+				aria-label="Daily word list"
+				title="Daily Words">
+
+				<svg viewBox="0 0 24 24"
+					 width="24"
+					 height="24"
+					 fill="none"
+					 stroke="currentColor"
+					 stroke-width="2"
+					 stroke-linecap="round"
+					 stroke-linejoin="round"
+					 aria-hidden="true">
+
+					<path d="M9 6h11"/>
+					<path d="M9 12h11"/>
+					<path d="M9 18h11"/>
+
+					<path d="M4 6l1 1 2-2"/>
+					<path d="M4 12l1 1 2-2"/>
+					<path d="M4 18l1 1 2-2"/>
+
+				</svg>
+
+			</button>
+
+			<button
+				id="btnStat"
+				class="header-buttons"
+				type="button"
+				aria-label="Statistics"
+				title="Statistics">
+
+				<svg viewBox="0 0 24 24"
+					 width="24"
+					 height="24"
+					 fill="none"
+					 stroke="currentColor"
+					 stroke-width="2"
+					 stroke-linecap="round"
+					 stroke-linejoin="round"
+					 aria-hidden="true">
+
+					<path d="M4 20V12"/>
+					<path d="M10 20V7"/>
+					<path d="M16 20V4"/>
+					<path d="M22 20H2"/>
+
+				</svg>
+
+			</button>
+
+			<button
+				id="btnHelp"
+				class="header-buttons"
+				type="button"
+				aria-label="Help"
+				title="How to Play">
+
+				<svg viewBox="0 0 24 24"
+					 width="24"
+					 height="24"
+					 fill="none"
+					 stroke="currentColor"
+					 stroke-width="2"
+					 stroke-linecap="round"
+					 stroke-linejoin="round"
+					 aria-hidden="true">
+
+					<circle cx="12" cy="12" r="10"/>
+
+					<path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/>
+
+					<path d="M12 17h.01"/>
+
+				</svg>
+
+			</button>
+
+		</div>
     </header>
     <body>
         <div id="body-container">
@@ -104,7 +219,7 @@
         <div id="statModal" class="modal">
             <div class="modal-content">
                 <span class="close">&times;</span>
-                <h1 id="modalHeader"></h1>
+                <h1 id="modalHeader">Today's Stats</h1>
                 <br>
                 <p id="countFlips">Tiles Flipped: 0</p>
                 <p id="wordsTried">Words Tried: 0</p>
