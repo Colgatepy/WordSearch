@@ -159,9 +159,6 @@ header {
 
 .title-tile-back {
     transform: rotateY(180deg);
-    background-color: rgb(58, 58, 60);
-    border-color: rgb(58, 58, 60);
-    color: rgb(215, 218, 220);
 }
 
 .flip-tile.is-flipped .title-tile-inner {
@@ -292,42 +289,55 @@ header {
 }
 
 .text-entry {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
     width: clamp(25px, 8vw, 60px);
-    height: clamp(35px, 10vw, 80px);
+    height: clamp(28px, 7vw, 55px);
+
+    padding-bottom: 2px;
+
     border-bottom: 2px solid rgb(58, 58, 60);
-    font-size: clamp(1rem, 5vw, 3rem);
+
+    font-size: clamp(0.8rem, 4vw, 2.4rem);
+    line-height: 1;
+
     font-weight: bold;
+
     color: rgb(215, 218, 220);
+
     text-transform: uppercase;
     text-align: center;
+
     caret-color: transparent;
 }
 
 #keyboard-container {
-    width: 100%;
-    max-width: 600px;
-    min-height: 200px;
-    padding: 5px;
+    width: 90%;
+    max-width: 500px;
+    min-height: 150px;
+    padding: 4px;
 }
 
 .keyboard-row {
     display: flex;
     justify-content: center;
     width: 100%;
-    margin: 0 auto 8px;
-    gap: 4px;
+    margin: 0 auto 7px;
+    gap: 3.5px;
     touch-action: manipulation;
 }
 
 .keyboard-row button {
     flex: 1 1 0;
     min-width: 0;
-    height: clamp(40px, 7vh, 58px);
-    padding: 5px;
+    height: clamp(36px, 6.3dvh, 52px);
+    padding: 4px;
     border: 0;
     border-radius: 4px;
     font-family: inherit;
-    font-size: clamp(0.7rem, 2vw, 1rem);
+    font-size: clamp(0.63rem, 1.8vw, 0.9rem);
     font-weight: bold;
     background-color: rgb(129, 131, 132);
     color: rgb(215, 218, 220);
@@ -526,6 +536,38 @@ header {
     background-color: rgb(75, 75, 78);
 }
 
+.modal-content .share-button {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    margin: 20px auto 10px;
+    padding: 12px 20px;
+    border: 1px solid #538d4e;
+    border-radius: 8px;
+    background-color: #538d4e;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-content .share-button:hover:not(:disabled) {
+    background-color: #6aaa64;
+}
+
+.modal-content .share-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#shareStatus {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6aaa64;
+    min-height: 1.2rem;
+}
+
 .close {
     position: absolute;
     top: 10px;
@@ -666,32 +708,34 @@ header {
         padding-bottom: 10px;
     }
 
-    .text-entry {
-        width: clamp(25px, 8vw, 45px);
-        height: clamp(35px, 10vw, 55px);
+	.text-entry {
+		width: clamp(25px, 8vw, 45px);
+		height: clamp(26px, 7vw, 38px);
 
-        font-size: clamp(1rem, 5vw, 1.8rem);
-    }
+		padding-bottom: 2px;
 
-    #keyboard-container {
-        width: 100%;
-        min-height: 160px;
-        padding: 3px;
-    }
+		font-size: clamp(0.8rem, 4vw, 1.44rem);
+	}
 
-    .keyboard-row {
-        gap: 3px;
-        margin-bottom: 5px;
-    }
+	#keyboard-container {
+		width: 90%;
+		min-height: 144px;
+		padding: 3px;
+	}
 
-    .keyboard-row button {
-        height: 45px;
-        padding: 2px;
+	.keyboard-row {
+		gap: 3px;
+		margin-bottom: 4px;
+	}
 
-        font-size: clamp(0.6rem, 2.5vw, 0.9rem);
+	.keyboard-row button {
+		height: 40px;
+		padding: 2px;
 
-        border-radius: 3px;
-    }
+		font-size: clamp(0.54rem, 2.25vw, 0.81rem);
+
+		border-radius: 3px;
+	}
 
     #word-container {
         width: min(92vw, 320px);
@@ -759,10 +803,10 @@ header {
         font-size: clamp(0.65rem, 3vw, 1.1rem);
     }
 
-    .keyboard-row button {
-        font-size: 0.65rem;
-        padding: 1px;
-    }
+	.keyboard-row button {
+		font-size: 0.585rem;
+		padding: 1px;
+	}
 
     #word-container {
         width: 92vw;
@@ -822,13 +866,13 @@ header {
 
     #keyboard-container {
         width: 100%;
-        max-width: 600px;
+        max-width: 500px;
 
-        min-height: 120px;
+        min-height: 108px;
     }
 
     .keyboard-row button {
-        height: 40px;
+        height: 36px;
     }
 
     #word-container {
