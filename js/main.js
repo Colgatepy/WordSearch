@@ -68,6 +68,38 @@ document.addEventListener("DOMContentLoaded", () => {
             modalLegend.style.display = "none";
         }
     });
+	
+	const btnShare = document.getElementById("btnShare");
+	const shareStatus = document.getElementById("shareStatus");
+
+	btnShare.addEventListener("click", async function() {
+		if (foundWords !== totalWords) {
+			return;
+		}
+		const shareText = generateShareText();
+		try {
+			if (navigator.share) {
+				await navigator.share({
+					text: shareText
+				});
+				shareStatus.textContent = "Results shared!";
+			} else {
+				await navigator.clipboard.writeText(shareText);
+				shareStatus.textContent = "Results copied!";
+			}
+		} catch (error) {
+			if (error.name === "AbortError") {
+				return;
+			}
+			try {
+				await navigator.clipboard.writeText(shareText);
+				shareStatus.textContent = "Results copied!";
+			} catch (clipboardError) {
+				shareStatus.textContent =
+					"Unable to share results.";
+			}
+		}
+	});
 
     const stateDate =
         new Date().toLocaleString().split(",")[0];
@@ -452,6 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("wordsTried")
             .textContent =
             "Words Tried: " + attemptedWords;
+		updateShareButton()
     }
 
     function pushDaily() {
@@ -502,6 +535,41 @@ document.addEventListener("DOMContentLoaded", () => {
             "Words found: " + words +
             " out of " + (games * totalWords);
     }
+
+	function generateShareText() {
+
+		const puzzleNumber = dateRotate + 1;
+		const flips = dailyStats.flips;
+		const target = flippedTiles.length;
+		const attempts = dailyStats.attempts;
+		const pattern = [
+			"01111",
+			"00001",
+			"00111",
+			"00001",
+			"11100"
+		];
+		const graphic = pattern.map(row =>
+			[...row].map(tile =>
+				tile === "1" ? "🟩" : "⬛"
+			).join("")
+		).join("\n");
+		return [
+			`FLIP SEARCH #${puzzleNumber}`,
+			"",
+			graphic,
+			"",
+			`${flips} flips / ${target} target`,
+			`${foundWords}/${totalWords} words`,
+			`${attempts} attempts`
+		].join("\n");
+	}
+
+	function updateShareButton() {
+
+		btnShare.disabled = foundWords !== totalWords;
+
+	}
 
     if (!localStorage.notFirstVisit) {
         modalHelp.style.display = "block";
