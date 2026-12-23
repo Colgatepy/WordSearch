@@ -1,0 +1,665 @@
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const modalStat = document.getElementById("statModal");
+    const modalHelp = document.getElementById("helpModal");
+    const modalLegend = document.getElementById("word-container");
+    const btnStat = document.getElementById("btnStat");
+    const btnHelp = document.getElementById("btnHelp");
+    const btnLegend = document.getElementById("btnLegend");
+    const closeWordList = document.getElementById("closeWordList");
+    const statClose = modalStat.querySelector(".close");
+    const helpClose = modalHelp.querySelector(".close");
+	const startDate = "2026-12-13";
+	const msPerDay = 86400000;
+
+    const titleFlipTiles =
+        document.querySelectorAll(".flip-tile");
+
+    titleFlipTiles.forEach(tile => {
+        tile.addEventListener("click", function() {
+            this.classList.toggle("is-flipped");
+            const isFlipped =
+                this.classList.contains("is-flipped");
+            this.setAttribute(
+                "aria-pressed",
+                String(isFlipped)
+            );
+        });
+    });
+
+    btnStat.onclick = function() {
+        modalStat.style.display = "block";
+    };
+
+    btnHelp.onclick = function() {
+        modalHelp.style.display = "block";
+    };
+
+    statClose.onclick = function() {
+        modalStat.style.display = "none";
+    };
+	
+    helpClose.onclick = function() {
+        modalHelp.style.display = "none";
+    };
+
+    btnLegend.onclick = function() {
+        const isHidden =
+            window.getComputedStyle(modalLegend).display === "none";
+        modalLegend.style.display =
+            isHidden ? "flex" : "none";
+    };
+
+    closeWordList.onclick = function() {
+        modalLegend.style.display = "none";
+    };
+
+    window.addEventListener("click", function(event) {
+        if (event.target === modalStat) {
+            modalStat.style.display = "none";
+        }
+        if (event.target === modalHelp) {
+            modalHelp.style.display = "none";
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            modalStat.style.display = "none";
+            modalHelp.style.display = "none";
+            modalLegend.style.display = "none";
+        }
+    });
+	
+	const btnShare = document.getElementById("btnShare");
+	const shareStatus = document.getElementById("shareStatus");
+
+	btnShare.addEventListener("click", async function() {
+		if (foundWords !== totalWords) {
+			return;
+		}
+		const shareText = generateShareText();
+		try {
+			if (navigator.share) {
+				await navigator.share({
+					text: shareText
+				});
+				shareStatus.textContent = "Results shared!";
+			} else {
+				await navigator.clipboard.writeText(shareText);
+				shareStatus.textContent = "Results copied!";
+			}
+		} catch (error) {
+			if (error.name === "AbortError") {
+				return;
+			}
+			try {
+				await navigator.clipboard.writeText(shareText);
+				shareStatus.textContent = "Results copied!";
+			} catch (clipboardError) {
+				shareStatus.textContent =
+					"Unable to share results.";
+			}
+		}
+	});
+
+/*==========*/
+	function getLocalDateString() {
+		const now = new Date();
+		const year = now.getFullYear();
+		const month = String(
+			now.getMonth() + 1
+		).padStart(2, "0");
+		const day = String(
+			now.getDate()
+		).padStart(2, "0");
+		return `${year}-${month}-${day}`;
+	}
+
+	function getPuzzleIndex(startDate, currentDate) {
+		const start = Date.parse(
+			startDate + "T00:00:00Z"
+		);
+		const today = Date.parse(
+			currentDate + "T00:00:00Z"
+		);
+		return Math.floor(
+			(today - start) / msPerDay
+		);
+	}
+
+	const stateDate = getLocalDateString();
+	const dateRotate = getPuzzleIndex(
+		startDate,
+		stateDate
+	);
+
+	const puzzleNumber = dateRotate + 1;
+	
+	async function loadPuzzles() {
+
+    const response = await fetch("data/puzzles.json");
+    if (!response.ok) {
+        throw new Error(
+            `Unable to load puzzles: ${response.status}`
+        );
+    }
+
+    const puzzles = await response.json();
+
+    if (!Array.isArray(puzzles)) {
+        throw new Error(
+            "Invalid puzzle file format."
+        );
+    }
+    return puzzles;
+	}
+
+	let fullList;
+	try {
+		fullList = await loadPuzzles();
+	} catch (error) {
+		console.error(
+			"Puzzle loading failed:",
+			error
+		);
+		alert(
+			"Today's puzzle could not be loaded. Please refresh the page."
+		);
+		return;
+	}
+/*==========*/
+
+    if (
+        !Array.isArray(fullList) ||
+        dateRotate < 0 ||
+        dateRotate >= fullList.length
+    ) {
+        console.error(
+            "No puzzle available for index:",
+            dateRotate
+        );
+        return;
+    }
+	if (
+		mainBoard.length !== 64 ||
+		backBoard.length !== 64 ||
+		Object.keys(wordList).length !== 5
+	) {
+		console.error(
+			"Invalid puzzle data for puzzle:",
+			puzzleNumber
+		);
+
+		return;
+	}
+
+	const todayPuzzle = fullList[dateRotate];
+	const wordList = todayPuzzle.words;
+	const mainBoard = todayPuzzle.mainBoard;
+	const backBoard = todayPuzzle.backBoard;
+	const flippedTiles = todayPuzzle.flippedTiles;
+	const dailyWords = Object.keys(wordList);
+	const totalWords = dailyWords.length;
+
+    let flippedCount = 0;
+    let foundWords = 0;
+    let attemptedWords = 0;
+    let currentLetter = 1;
+    let guessArr = [];
+    let boardState = Array(64).fill(1);
+    let dailyStats = {
+        flips: 0,
+        attempts: 0,
+        found: 0,
+        green: [],
+        words: []
+    };
+
+    createSquares();
+
+    fillWordList(dailyWords);
+
+    function createSquares() {
+
+        const gameBoard =
+            document.getElementById("board");
+
+        gameBoard.innerHTML = "";
+
+        for (let index = 0; index < 64; index++) {
+            const square =
+                document.createElement("div");
+            square.classList.add("square");
+            square.id = String(index + 1);
+            square.setAttribute("tabindex", "0");
+            square.setAttribute("role", "button");
+            const inner =
+                document.createElement("div");
+            inner.classList.add("square-inner");
+            const front =
+                document.createElement("div");
+            front.classList.add("square-front");
+            const back =
+                document.createElement("div");
+            back.classList.add("square-back");
+            front.textContent = mainBoard[index];
+            back.textContent = backBoard[index];
+            inner.appendChild(front);
+            inner.appendChild(back);
+            square.appendChild(inner);
+            gameBoard.appendChild(square);
+        }
+    }
+
+	const hasSavedGame =
+		localStorage.getItem("stateDate") === stateDate &&
+		localStorage.getItem("puzzleNumber") === String(puzzleNumber) &&
+		localStorage.getItem("boardState") !== null &&
+		localStorage.getItem("dailyStats") !== null;
+
+    if (hasSavedGame) {
+
+        const savedBoard =
+            JSON.parse(localStorage.getItem("boardState"));
+        dailyStats =
+            JSON.parse(localStorage.getItem("dailyStats"));
+        boardState = Array.from(
+            { length: 64 },
+            (_, index) => savedBoard[index] ?? 1
+        );
+
+        restoreBoard();
+
+        restoreCompletedWords();
+		
+        flippedCount = dailyStats.flips;
+        foundWords = dailyStats.found;
+        attemptedWords = dailyStats.attempts;
+        
+		updateDailyCounters();
+        
+		if (foundWords === totalWords) {
+            document.getElementById("modalHeader")
+                .textContent = "You Won!";
+            modalStat.style.display = "block";
+        }
+
+    } else {
+        boardState = Array(64).fill(1);
+        initialFlips(flippedTiles);
+        localStorage.setItem(
+            "boardState",
+            JSON.stringify(boardState)
+        );
+        localStorage.setItem(
+            "stateDate",
+            stateDate
+        );
+		localStorage.setItem(
+			"puzzleNumber",
+			String(puzzleNumber)
+		);
+        pushDaily();
+        updateDailyCounters();
+    }
+
+    function restoreBoard() {
+        for (let index = 0; index < 64; index++) {
+            const square =
+                document.getElementById(String(index + 1));
+            square.classList.toggle(
+                "is-flipped",
+                boardState[index] < 0
+            );
+        }
+
+        dailyStats.green.forEach(tileId => {
+            const square =
+                document.getElementById(String(tileId));
+            if (square) {
+                square.classList.add("is-found");
+            }
+        });
+    }
+
+    function initialFlips(tiles) {
+        tiles.forEach(tileId => {
+            const index = tileId - 1;
+            boardState[index] = -1;
+            const square =
+                document.getElementById(String(tileId));
+            square.classList.add("is-flipped");
+        });
+    }
+
+    function fillWordList(words) {
+        for (let i = 0; i < words.length; i++) {
+            const wordElement =
+                document.getElementById("word" + (i + 1));
+            if (wordElement) {
+                wordElement.textContent = words[i];
+                wordElement.classList.remove("completed");
+            }
+        }
+    }
+
+    function markWordCompleted(foundWord) {
+        for (let j = 1; j <= totalWords; j++) {
+            const wordElement =
+                document.getElementById("word" + j);
+            if (
+                wordElement &&
+                wordElement.textContent.trim().toLowerCase() ===
+                foundWord.trim().toLowerCase()
+            ) {
+                wordElement.classList.add("completed");
+            }
+        }
+    }
+
+    function restoreCompletedWords() {
+        dailyStats.words.forEach(word => {
+            markWordCompleted(word);
+        });
+    }
+
+    function getCurrentBoard() {
+        const currentBoard = [];
+        for (let i = 1; i <= 64; i++) {
+            const square =
+                document.getElementById(String(i));
+            const isFlipped =
+                boardState[i - 1] < 0;
+            const visibleFace = isFlipped
+                ? square.querySelector(".square-back")
+                : square.querySelector(".square-front");
+            currentBoard.push(
+                visibleFace.textContent.toLowerCase()
+            );
+        }
+
+        return currentBoard;
+
+    }
+
+    function checkEntry(word) {
+        const enteredWord =
+            word.join("").toLowerCase();
+        const wordCoord =
+            wordList[enteredWord];
+        if (!wordCoord) {
+            return false;
+        }
+        const currentBoard =
+            getCurrentBoard();
+        const boardWord = wordCoord
+            .map(tileId => currentBoard[tileId - 1])
+            .join("")
+            .toLowerCase();
+        return boardWord === enteredWord;
+    }
+
+    const keys =
+        document.querySelectorAll(".keyboard-row button");
+    keys.forEach(key => {
+        key.addEventListener("click", function() {
+            const letter =
+                this.getAttribute("data-key");
+            letterEntry(letter);
+        });
+    });
+
+    function letterEntry(letter) {
+        if (foundWords >= totalWords) {
+            return;
+        }
+        if (letter === "del") {
+            if (currentLetter === 1) {
+                return;
+            }
+            currentLetter--;
+            guessArr.pop();
+            document.getElementById(
+                "text" + currentLetter
+            ).textContent = "";
+            return;
+        }
+
+        if (letter === "enter") {
+            if (guessArr.length === 0) {
+                return;
+            }
+            attemptedWords++;
+            dailyStats.attempts++;
+            const enteredWord =
+                guessArr.join("").toLowerCase();
+            const alreadyFound =
+                dailyStats.words.includes(enteredWord);
+            const wordFound =
+                !alreadyFound && checkEntry(guessArr);
+            if (wordFound) {
+                completeWord(enteredWord);
+            }
+            clearTextEntry();
+            updateDailyCounters();
+            pushDaily();
+            totalStats();
+            return;
+        }
+
+        if (guessArr.length < 8) {
+            const currentSpace =
+                document.getElementById(
+                    "text" + currentLetter
+                );
+            guessArr.push(letter.toLowerCase());
+            currentSpace.textContent = letter;
+            currentLetter++;
+        }
+    }
+
+    function completeWord(foundWord) {
+        const wordCoord =
+            wordList[foundWord];
+        dailyStats.words.push(foundWord);
+        wordCoord.forEach(tileId => {
+            const square =
+                document.getElementById(String(tileId));
+            square.classList.add("is-found");
+            if (!dailyStats.green.includes(String(tileId))) {
+                dailyStats.green.push(String(tileId));
+            }
+        });
+
+        markWordCompleted(foundWord);
+        foundWords++;
+        dailyStats.found++;
+
+        if (foundWords === totalWords) {
+
+            document.getElementById("modalHeader")
+                .textContent = "You Won!";
+
+            setStats(
+                flippedCount + Number(localStorage.flipped || 0),
+                flippedTiles.length + Number(localStorage.targetflips || 0),
+                attemptedWords + Number(localStorage.attempts || 0),
+                Number(localStorage.words || 0) + totalWords,
+                Number(localStorage.games || 0) + 1
+            );
+            localStorage.setItem(
+                "boardState",
+                JSON.stringify(boardState)
+            );
+            modalStat.style.display = "block";
+        }
+    }
+
+    function clearTextEntry() {
+        for (let i = 1; i <= 8; i++) {
+            document.getElementById(
+                "text" + i
+            ).textContent = "";
+        }
+        currentLetter = 1;
+        guessArr = [];
+    }
+
+    document.querySelectorAll(".square").forEach(square => {
+        square.addEventListener("click", function() {
+            flipSquare(this);
+        });
+
+        square.addEventListener("keydown", function(event) {
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+                event.preventDefault();
+                flipSquare(this);
+            }
+        });
+    });
+
+    function flipSquare(square) {
+        const squareId =
+            Number(square.id);
+        const boardId =
+            squareId - 1;
+        if (square.classList.contains("is-found")) {
+            return;
+        }
+        if (foundWords >= totalWords) {
+            return;
+        }
+        boardState[boardId] *= -1;
+        square.classList.toggle(
+            "is-flipped",
+            boardState[boardId] < 0
+        );
+        flippedCount++;
+        dailyStats.flips++;
+        updateDailyCounters();
+        localStorage.setItem(
+            "boardState",
+            JSON.stringify(boardState)
+        );
+        pushDaily();
+        totalStats();
+    }
+
+    function updateDailyCounters() {
+        document.getElementById("countFlips")
+            .textContent =
+            "Tiles Flipped: " + flippedCount;
+        document.getElementById("wordsFound")
+            .textContent =
+            "Words Found: " + foundWords;
+        document.getElementById("wordsTried")
+            .textContent =
+            "Words Tried: " + attemptedWords;
+		updateShareButton()
+    }
+
+    function pushDaily() {
+        localStorage.setItem(
+            "dailyStats",
+            JSON.stringify(dailyStats)
+        );
+    }
+
+    function setStats(
+        flipped,
+        targetflips,
+        attempts,
+        words,
+        games
+    ) {
+        localStorage.setItem("flipped", flipped);
+        localStorage.setItem("targetflips", targetflips);
+        localStorage.setItem("attempts", attempts);
+        localStorage.setItem("words", words);
+        localStorage.setItem("games", games);
+    }
+
+    function totalStats() {
+        const games =
+            Number(localStorage.games || 0);
+        const flips =
+            Number(localStorage.flipped || 0);
+        const targetFlips =
+            Number(localStorage.targetflips || 0);
+        const attempts =
+            Number(localStorage.attempts || 0);
+        const words =
+            Number(localStorage.words || 0);
+        document.getElementById("totalGames")
+            .textContent =
+            "Games played: " + games;
+        document.getElementById("totalFlips")
+            .textContent =
+            "Flips: " + flips +
+            " out of " + targetFlips +
+            " necessary flips";
+        document.getElementById("totalAttempts")
+            .textContent =
+            "Word attempts: " + attempts;
+        document.getElementById("totalFound")
+            .textContent =
+            "Words found: " + words +
+            " out of " + (games * totalWords);
+    }
+
+	function generateShareText() {
+
+		const flips = dailyStats.flips;
+		const target = flippedTiles.length;
+		const attempts = dailyStats.attempts;
+		const pattern = [
+			"01111",
+			"00001",
+			"00111",
+			"00001",
+			"11100"
+		];
+		const graphic = pattern.map(row =>
+			[...row].map(tile =>
+				tile === "1" ? "🟩" : "⬛"
+			).join("")
+		).join("\n");
+		return [
+			`FLIP SEARCH #${puzzleNumber}`,
+			"",
+			graphic,
+			"",
+			`${flips} flips / ${target} target`,
+			`${foundWords}/${totalWords} words`,
+			`${attempts} attempts`
+		].join("\n");
+	}
+
+	function updateShareButton() {
+
+		btnShare.disabled = foundWords !== totalWords;
+
+	}
+
+    if (!localStorage.notFirstVisit) {
+        modalHelp.style.display = "block";
+        localStorage.notFirstVisit = true;
+        setStats(0, 0, 0, 0, 0);
+        localStorage.setItem(
+            "stateDate",
+            stateDate
+        );
+        localStorage.setItem(
+            "boardState",
+            JSON.stringify(boardState)
+        );
+        pushDaily();
+    }
+
+    totalStats();
+
+});
