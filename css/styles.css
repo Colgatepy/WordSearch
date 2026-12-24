@@ -561,6 +561,65 @@ header {
     cursor: not-allowed;
 }
 
+.help-section-title {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgb(58, 58, 60);
+    color: gainsboro;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.help-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 5px;
+    border-bottom: 1px solid rgba(80, 80, 85, 0.35);
+}
+
+.help-control:last-child {
+    border-bottom: none;
+}
+
+.help-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid rgb(58, 58, 60);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgb(215, 218, 220);
+}
+
+.help-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.help-control-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.help-control-text strong {
+    display: block;
+    color: gainsboro;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.help-control-text p {
+    margin: 0;
+    color: rgb(180, 180, 185);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
 #shareStatus {
     text-align: center;
     font-size: 0.85rem;
@@ -778,6 +837,29 @@ header {
     .modal-content li {
         font-size: 0.95rem;
     }
+
+	.help-control {
+	    gap: 10px;
+	    padding: 8px 0;
+	}
+	
+	.help-icon {
+	    width: 34px;
+	    height: 34px;
+	}
+	
+	.help-icon svg {
+	    width: 20px;
+	    height: 20px;
+	}
+	
+	.help-control-text strong {
+	    font-size: 0.9rem;
+	}
+	
+	.help-control-text p {
+	    font-size: 0.8rem;
+	}
 
 }
 
