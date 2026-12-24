@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const puzzleStartDate = "2026-12-20";
+    const puzzleStartDate = "2026-12-06";
     const puzzleFile = "data/puzzles.json";
     const msPerDay = 86400000;
 
